@@ -1,0 +1,17 @@
+{
+  "name": "japemsi",
+  "private": true,
+  "workspaces": [
+    "public-web",
+    "portal-web"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w public-web",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

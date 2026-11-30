@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@scope (.staff-portal) {
+:scope { min-height: 100vh;  font-family: "Inter", system-ui, sans-serif; color: #21232a; background: #f5f6f8; --red: #9e2531; }
+header { background: white; border-bottom: 1px solid #dedfe4; }
+header div, main { max-width: 1100px; margin: auto; padding-inline: clamp(16px, 5vw, 54px); }
+header div, .session-bar, .actions, .session-bar nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+header div { min-height: 62px; }
+.brand { font-weight: 850; letter-spacing: -.045em; font-size: 1.35rem; }
+.brand span, .error, .active, .login a { color: var(--red); }
+main { padding-block: 28px; }
+h1 { font-weight: 750; font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: -.04em; margin-bottom: 18px; }
+h2 { font-weight: 650; font-size: 1.1rem; }
+p { margin-block: 8px; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.panel { background: #fff; border: 1px solid #dedfe4; border-radius: 10px; padding: clamp(14px, 3vw, 26px); margin-bottom: 12px; }
+.login { max-width: 450px; margin: 36px auto; }
+.login form { margin-block: 20px; }
+label { display: block; margin-top: 16px; font-weight: 650; }
+input { width: 100%; border: 1px solid #9a9ca6; padding: 10px; border-radius: 5px; margin-top: 4px; }
+button { border-radius: 5px; background: var(--red); color: #fff; padding: 8px 14px; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+.secondary { background: #383b46; }
+.login button { margin-top: 16px; }
+.session-bar { justify-content: space-between; margin-bottom: 24px; }
+.admin { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; }
+.admin nav { display: flex; flex-direction: column; gap: 8px; }
+.admin nav a { padding: 8px; border-radius: 4px; }
+.admin nav .active { font-weight: 700; background: #f7e5e9; }
+.stats, dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 12px; }
+.stats h2 { text-transform: capitalize; }
+.stats strong { font-size: 2rem; }
+dl { margin-block: 14px; }
+dt { font-size: .85rem; color: #555965; }
+dd { overflow-wrap: anywhere; }
+summary { font-weight: 650; cursor: pointer; }
+@media (max-width: 600px) {
+  .admin { grid-template-columns: 1fr; gap: 15px; }
+  .admin nav { flex-direction: row; flex-wrap: wrap; }
+}
+}

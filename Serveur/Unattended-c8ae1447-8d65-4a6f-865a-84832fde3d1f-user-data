@@ -1,0 +1,42 @@
+#cloud-config
+autoinstall:
+  # version is an Autoinstall required field.
+  version: 1
+  apt:
+    fallback: offline-install
+  locale: en_US
+  keyboard:
+    layout: us
+  shutdown: reboot
+  storage:
+    layout:
+      name: direct
+    swap:
+      size: 0
+
+
+  identity:
+    hostname: 'Serveur'
+    username: 'red'
+    realname: 'red'
+    password: '$6$hGXe6NpzpJvyRCBA$emE8gfzkdnOGf9D7T70pWWJwxYmCoCOsEiCt5Hx8O5NIz.7ItJuy.x7Gx6PUKt/JTtnnsw4rMJmKItMpOdZkE/'
+# todo. maybe we need to handle group stuff as late command, as well. to be tested
+# 
+
+  user-data:
+
+    timezone: Etc/UTC
+
+    ntp:
+
+
+      enabled: true
+
+
+  # Custom Commands.
+  late-commands:
+
+
+    - cp /cdrom/vboxpostinstall.sh /target/root/vboxpostinstall.sh
+    - chmod +x /target/root/vboxpostinstall.sh
+    - curtin in-target --target=/target -- /bin/bash /root/vboxpostinstall.sh --direct
