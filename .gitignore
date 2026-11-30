@@ -1,0 +1,29 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# VirtualBox files
+*.ova
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.vhd
+*.sav
+*.iso
+Snapshots/
+
+# Database backups
+*.dump
+*.backup
+
+# Logs
+*.log
+
+# Build outputs
+dist/
+build/
