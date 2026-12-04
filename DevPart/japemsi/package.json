@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "public-web",
-    "portal-web"
+    "portal-web",
+    "backend"
   ],
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
@@ -12,6 +13,11 @@
     "dev": "npm run dev -w public-web",
     "build": "npm run build --workspaces",
     "test": "npm run test --workspaces",
-    "typecheck": "npm run typecheck --workspaces"
+    "typecheck": "npm run typecheck --workspaces",
+    "dev:backend": "npm run dev -w backend",
+    "dev:full": "concurrently --kill-others --names backend,web \"npm run dev:backend\" \"npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
   }
 }

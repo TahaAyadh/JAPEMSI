@@ -6,22 +6,23 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { App as StaffPortal } from '../../portal-web/src/App'
 import '../../portal-web/src/style.css'
-import { apply } from '../../portal-web/src/demo'
+import { RegistrationError, submitRegistration } from './registrations'
 
 const fields = [
-  ['id_user', 'EMSI student ID', 'text', 'off'],
-  ['nom', 'Family name', 'text', 'family-name'],
   ['prenom', 'First name', 'text', 'given-name'],
-  ['num_tel', 'Telephone', 'tel', 'tel'],
+  ['nom', 'Last name', 'text', 'family-name'],
+  ['cin', 'CIN', 'text', 'off'],
   ['email', 'Email address', 'email', 'email'],
+  ['num_tel', 'Phone number', 'tel', 'tel'],
 ] as const
 
 const required = (label: string, max: number) => z.string().trim()
   .min(1, label + ' is required.').max(max, 'Use at most ' + max + ' characters.')
 const schema = z.object({
-  id_user: required('Student ID', 50),
-  nom: required('Family name', 100), prenom: required('First name', 100),
-  num_tel: required('Telephone', 50).regex(/^\+?[0-9][0-9 ()-]{6,}$/, 'Enter a valid telephone number.'),
+  cin: required('CIN', 20),
+  nom: required('Last name', 100), prenom: required('First name', 100),
+  num_tel: z.string().trim().max(20, 'Use at most 20 characters.')
+    .refine(value => value === '' || /^\+?[0-9][0-9 ()-]{6,}$/.test(value), 'Enter a valid phone number.'),
   email: required('Email', 255).pipe(z.email('Enter a valid email address.')),
 })
 
@@ -50,7 +51,7 @@ function Home() {
       </div>
     </section>
     <section className="section membership"><h2>Become a member</h2>
-      <p>Submit your application with your EMSI student details. Staff can review your application in the demo dashboard.</p>
+      <p>Submit your application with your EMSI student details. Your application will be submitted for membership review.</p>
       <Link className="button" to="/apply">Apply Now <ArrowRight size={17} /></Link>
     </section>
   </>
@@ -59,16 +60,22 @@ function Home() {
 function Apply() {
   const [notice, setNotice] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const { register, handleSubmit, formState: { errors } } =
+  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } =
     useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) })
 
-  function submit(data: z.infer<typeof schema>) {
+  async function submit(data: z.infer<typeof schema>) {
     setNotice('')
     try {
-      apply(data)
+      await submitRegistration(data)
       setSubmitted(true)
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Unable to save the demo application.')
+      if (error instanceof RegistrationError) {
+        for (const issue of error.fields) {
+          const name = fields.find(([key]) => key === issue.field)?.[0]
+          if (name) setError(name, { message: issue.message })
+        }
+      }
+      setNotice(error instanceof Error ? error.message : 'Unable to submit the application.')
     }
   }
 
@@ -78,16 +85,18 @@ function Apply() {
     {import.meta.env.VITE_REGISTRATION_ENABLED === 'false' ?
       <p role="status">Registration is currently unavailable.</p> : submitted ?
       <div className="notice" role="status"><h2>Application received</h2><p>Your membership application is pending review.</p></div> :
-      <><p>Use sample student details. The application is saved in this browser.</p>
-        <form noValidate onSubmit={handleSubmit(submit)}>
-          <div className="form-grid">{fields.map(([name, label, type, autoComplete]) =>
-            <div key={name}><label htmlFor={name}>{label}</label>
-              <input id={name} type={type} autoComplete={autoComplete} {...register(name)}
-                aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? name + '-error' : undefined} />
-              {errors[name] && <p className="field-error" id={name + '-error'}>{errors[name].message}</p>}
-            </div>)}</div>
-          {notice && <p className="field-error" role="alert">{notice}</p>}
-          <button className="button">Submit application</button>
+      <><p>Enter your details to apply. Phone number is optional.</p>
+        <form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting}>
+          <fieldset disabled={isSubmitting}>
+            <div className="form-grid">{fields.map(([name, label, type, autoComplete]) =>
+              <div key={name}><label htmlFor={name}>{label}</label>
+                <input id={name} type={type} autoComplete={autoComplete} {...register(name)}
+                  aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? name + '-error' : undefined} />
+                {errors[name] && <p className="field-error" id={name + '-error'}>{errors[name].message}</p>}
+              </div>)}</div>
+            {notice && <p className="field-error" role="alert">{notice}</p>}
+            <button className="button" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Submit application'}</button>
+          </fieldset>
         </form></>}
   </section>
 }

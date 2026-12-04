@@ -1,5 +1,5 @@
-export type Applicant = { id_user: string; nom: string; prenom: string; num_tel: string; email: string }
-export type Application = Applicant & { status: 'PENDING' | 'ACCEPTED' | 'REJECTED' }
+export type Applicant = { cin: string; nom: string; prenom: string; num_tel: string; email: string }
+export type Application = Omit<Applicant, 'cin'> & { id_user: string; cin?: string; status: 'PENDING' | 'ACCEPTED' | 'REJECTED' }
 const key = 'japemsi-demo-applications'
 const session = 'japemsi-demo-staff'
 export const username = 'staff'
@@ -7,15 +7,6 @@ export const password = 'japemsi-demo'
 
 export function applications(): Application[] {
   return JSON.parse(localStorage.getItem(key) ?? '[]') as Application[]
-}
-
-export function apply({ id_user, nom, prenom, num_tel, email }: Applicant) {
-  const items = applications()
-  if (items.some(item => item.id_user.toLowerCase() === id_user.toLowerCase() ||
-    item.email.toLowerCase() === email.toLowerCase())) {
-    throw new Error('An application already exists for this student ID or email.')
-  }
-  localStorage.setItem(key, JSON.stringify([...items, { id_user, nom, prenom, num_tel, email, status: 'PENDING' }]))
 }
 
 export function decide(id: string, status: 'ACCEPTED' | 'REJECTED') {

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @scope (.storefront) {
-:scope { min-height: 100vh;  font-family: "Instrument Sans", system-ui, sans-serif; color: #26201e; background: #fbf8f3; --red: #a52730; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+:scope { -webkit-user-select: none; user-select: none; min-height: 100vh;  font-family: "Instrument Sans", system-ui, sans-serif; color: #26201e; background: #fbf8f3; --red: #a52730; }
 body { margin: 0; }
 nav, main, footer { max-width: 1160px; margin: auto; padding-inline: clamp(18px, 5vw, 62px); }
 header { border-bottom: 1px solid #e5dcd0; }
@@ -32,7 +33,7 @@ p { line-height: 1.7; max-width: 62ch; }
 footer { border-top: 1px solid #e5dcd0; padding-block: 24px; color: #645952; flex-wrap: wrap; }
 .form-shell { max-width: 740px; margin: 44px auto; }
 .form-shell h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
-.form-grid { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+.form-grid { grid-template-columns: 1fr; margin-top: 20px; }
 label { display: block; font-weight: 650; margin-bottom: 5px; }
 input { width: 100%; border: 1px solid #a99c91; border-radius: 5px; background: white; padding: 10px; }
 :focus-visible { outline: 2px solid #a52730; outline-offset: 3px; }

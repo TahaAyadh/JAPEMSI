@@ -53,7 +53,7 @@ function Dashboard() {
     <div className="session-bar"><h1>Application dashboard</h1>
       <button onClick={() => { signOut(); navigate('/login', { replace: true }) }}>Sign out</button>
     </div>
-    <p>Demo applications are stored in this browser.</p>
+    <p>Demo dashboard. Only sample applications stored in this browser are displayed.</p>
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert" className="error">{error}</p>}
     {!items.length && <p>No applications yet. <Link to="/apply">Open the application form</Link></p>}
@@ -66,7 +66,7 @@ function Dashboard() {
     {items.map(item => <article className="panel" key={item.id_user}>
       <h2>{item.prenom} {item.nom}</h2>
       <dl>
-        <div><dt>Student ID</dt><dd>{item.id_user}</dd></div>
+        <div><dt>CIN</dt><dd>{item.cin || '—'}</dd></div>
         <div><dt>Email</dt><dd>{item.email}</dd></div>
         <div><dt>Telephone</dt><dd>{item.num_tel}</dd></div>
         <div><dt>Status</dt><dd>{item.status}</dd></div>

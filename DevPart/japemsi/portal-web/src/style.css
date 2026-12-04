@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @scope (.staff-portal) {
-:scope { min-height: 100vh;  font-family: "Inter", system-ui, sans-serif; color: #21232a; background: #f5f6f8; --red: #9e2531; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+:scope { -webkit-user-select: none; user-select: none; min-height: 100vh;  font-family: "Inter", system-ui, sans-serif; color: #21232a; background: #f5f6f8; --red: #9e2531; }
 header { background: white; border-bottom: 1px solid #dedfe4; }
 header div, main { max-width: 1100px; margin: auto; padding-inline: clamp(16px, 5vw, 54px); }
 header div, .session-bar, .actions, .session-bar nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
